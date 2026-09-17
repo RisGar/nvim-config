@@ -1,6 +1,7 @@
 {
   lib,
   neovim-unwrapped,
+  neovimUtils,
   pkgs,
   vimPlugins,
   vimUtils,
@@ -18,6 +19,39 @@ let
         hash = "sha256-nZu61pIkd85nISneMBy82ZZPB7Wj85Uy2LsOoWo99CE=";
       };
     };
+
+    sense-nvim =
+      let
+        version = "1.0.1";
+
+        src = pkgs.fetchFromTangled {
+          did = "did:plc:4oh6b6mcjznprhdijxwxpxk7";
+          tag = "v${version}";
+          hash = "sha256-I3k8811otMCTppqeCuu5buevJgDyNtn5nreFw8GFlL8=";
+        };
+
+        lua = neovim-unwrapped.lua.override {
+          packageOverrides = luaself: _luaprev: {
+            sense-nvim = luaself.buildLuarocksPackage {
+              pname = "sense.nvim";
+              inherit version;
+
+              rockspecVersion = "scm-1";
+              knownRockspec = "${src}/sense.nvim-scm-1.rockspec";
+              inherit src;
+
+              propagatedBuildInputs = [ luaself.luautf8 ];
+
+              meta = {
+                description = "Show diagnostics that are not visible in the current view with their distance";
+                homepage = "https://tangled.org/boltless.me/sense.nvim";
+                license = lib.licenses.gpl3Only;
+              };
+            };
+          };
+        };
+      in
+      neovimUtils.buildNeovimPlugin { luaAttr = lua.pkgs.sense-nvim; };
   };
 
   # Runtime dependencies that will be added to PATH
@@ -69,27 +103,29 @@ let
       nvim-dap-virtual-text
 
       # langs
-      rustaceanvim
-      crates-nvim
       clangd_extensions-nvim
-      vimtex
+      crates-nvim
       lazydev-nvim
-      typst-preview-nvim
-      SchemaStore-nvim
       ocaml-nvim
+      SchemaStore-nvim
+      rustaceanvim
+      typst-preview-nvim
+      vimtex
 
       # Startup plugins
-      jjsigns-nvim
       blink-cmp
       colorful-menu-nvim
       comment-nvim
       conform-nvim
       fidget-nvim
       friendly-snippets
+      fzf-lua
+      hunk-nvim
+      jjsigns-nvim
       lualine-nvim
       mini-ai
-      mini-surround
       mini-indentscope
+      mini-surround
       nvim-autopairs
       nvim-highlight-colors
       nvim-jdtls
@@ -99,17 +135,16 @@ let
       nvim-treesitter-textobjects
       nvim-treesitter.withAllGrammars
       nvim-web-devicons
-      yazi-nvim
       onedarkpro-nvim
       rainbow-delimiters-nvim
       render-markdown-nvim
+      sense-nvim
       todo-comments-nvim
       ts-comments-nvim
       vim-be-good
       vim-wakatime
       which-key-nvim
-      hunk-nvim
-      fzf-lua
+      yazi-nvim
 
       # Local config as a plugin
       neovim-config
@@ -161,6 +196,8 @@ wrapNeovimUnstable neovim-unwrapped {
   autoconfigure = true;
   autowrapRuntimeDeps = true;
   wrapRc = true;
+  # sense.nvim requires `lua-utf8` from luarocks at runtime
+  extraLuaPackages = ps: [ ps.luautf8 ];
   inherit
     luaRcContent
     wrapperArgs
