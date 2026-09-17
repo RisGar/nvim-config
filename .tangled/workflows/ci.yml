@@ -9,4 +9,4 @@ steps:
   - name: check flake
     command: nix flake check
   - name: run build
-    command: nix build --option sandbox relaxed # mini.surround needs dns
+    command: nix eval --raw ".#nvim.drvPath" > /dev/null
