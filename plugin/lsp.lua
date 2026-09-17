@@ -74,6 +74,50 @@ vim.lsp.config("tinymist", {
   },
 })
 
+-- LaTeX: texlab does completion, cross-references, chktex diagnostics and
+-- formatting; VimTeX (plugin/latex.lua) keeps the viewer, ToC and clean commands.
+vim.lsp.config("texlab", {
+  settings = {
+    texlab = {
+      -- rebuild on write, so the PDF follows the source; lualatex, with every
+      -- artifact in build/ (latexmk creates it) - the *Directory keys only tell
+      -- texlab where to read the log/aux and where to find the PDF again
+      build = {
+        executable = "latexmk",
+        args = {
+          "-lualatex",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-synctex=1",
+          "-shell-escape", -- minted, svg, tikz externalize, ...
+          "-auxdir=build",
+          "-outdir=build",
+          "%f",
+        },
+        onSave = true,
+        forwardSearchAfter = false,
+        auxDirectory = "build",
+        logDirectory = "build",
+        pdfDirectory = "build",
+      },
+      chktex = {
+        onOpenAndSave = true,
+        onEdit = false, -- linting on every edit is far too noisy
+      },
+      -- makes `:LspTexlabForward` and `build.forwardSearchAfter` work; `\lv`
+      -- from VimTeX launches sioyek the same way
+      forwardSearch = {
+        executable = "sioyek",
+        args = { "--reuse-window", "--forward-search-file", "%f", "--forward-search-line", "%l", "%p" },
+      },
+      latexFormatter = "latexindent",
+      latexindent = {
+        modifyLineBreaks = true, -- latexindent -m: rewrap/split lines
+      },
+    },
+  },
+})
+
 -- fidget.nvim
 require("fidget").setup({ notification = { window = { winblend = 0 } } })
 

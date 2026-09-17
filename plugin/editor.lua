@@ -2,13 +2,20 @@
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("nvim_treesitter", { clear = true }),
   callback = function(ev)
-    if vim.treesitter.get_parser(ev.buf, nil, { error = false }) == nil then
+    local parser = vim.treesitter.get_parser(ev.buf, nil, { error = false })
+    if parser == nil then
       return
     end
 
     vim.treesitter.start(ev.buf)
     vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-    vim.opt_local.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    -- only take over indenting when the language actually has an `indents` query:
+    -- latex ships folds/highlights/injections but no indents, and overwriting
+    -- indentexpr there throws away VimTeX's indenting for a no-op (`==` and `o`
+    -- would leave the line at column 0)
+    if vim.treesitter.query.get(parser:lang(), "indents", { error = false }) then
+      vim.opt_local.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
   end,
 })
 

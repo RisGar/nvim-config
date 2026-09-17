@@ -35,7 +35,9 @@ require("conform").setup({
     if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
       return
     end
-    return { timeout_ms = 500 }
+    -- tex compiles through texlab, which spawns latexindent (perl) per format;
+    -- 500ms truncates that LSP request on anything but a small file
+    return { timeout_ms = vim.bo[bufnr].filetype == "tex" and 5000 or 500 }
   end,
 
   formatters = {

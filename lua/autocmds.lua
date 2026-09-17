@@ -135,6 +135,11 @@ vim.api.nvim_create_autocmd({ "InsertLeavePre", "TextChanged", "TextChangedP" },
   desc = "auto-update buffer if modifiable and not readonly",
   callback = function()
     local buf = vim.api.nvim_get_current_buf()
+    -- buffers that format or build on write (tex: latexindent + texlab/latexmk)
+    -- must not be written on every change, or each keystroke runs both
+    if vim.b[buf].disable_auto_update then
+      return
+    end
     if vim.bo[buf].modifiable and not vim.bo[buf].readonly then
       vim.cmd("silent! update")
     end
