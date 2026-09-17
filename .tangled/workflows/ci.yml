@@ -1,0 +1,12 @@
+when:
+  - event: push
+    branch: main
+
+engine: microvm
+image: nixos
+
+steps:
+  - name: check flake
+    command: nix flake check
+  - name: run build
+    command: nix run build
