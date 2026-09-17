@@ -9,6 +9,8 @@ my neovim config
 open this config with nix:
 
 ```sh
+nix run git+https://git.rishab.org/did:plc:tvm5zlpbusxv3fqb5qlhrnun?ref=main
+# or
 nix run github:RisGar/nvim-config
 ```
 
@@ -17,7 +19,7 @@ or use it as an input for your flake:
 ```nix
 inputs = {
     nvim-config = {
-        url = "github:RisGar/nvim-config";
+        url = "git+https://git.rishab.org/did:plc:tvm5zlpbusxv3fqb5qlhrnun?ref=main";
         inputs.nixpkgs.follows = "nixpkgs";
     };
 };
