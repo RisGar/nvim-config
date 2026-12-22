@@ -29,7 +29,6 @@ let
     astro-language-server
     statix
     bash-language-server
-    biome
     clang-tools
     docker-language-server
     fish-lsp
@@ -41,7 +40,6 @@ let
     nixfmt
     ocamlPackages.ocaml-lsp
     ocamlPackages.ocamlformat
-    prettierd
     ruff
     stylua
     svelte-language-server
@@ -55,6 +53,7 @@ let
     yaml-language-server
     dune
     rust-analyzer
+    oxfmt
     oxlint
     texliveFull
 
