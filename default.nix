@@ -97,7 +97,6 @@ let
 
     vscode-extensions.vadimcn.vscode-lldb.adapter # For rust debugging
     tree-sitter # For nvim-treesitter
-    atcode-cli # For atcode.nvim
   ];
 
   plugins =
@@ -165,6 +164,7 @@ let
 
   # Extra paths for plugins
   extraPaths = {
+    atcode = "${atcode-cli}/bin/atcode";
     java-debug = "${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server";
     astro-ts-plugin = "${pkgs.astro-language-server}/lib/node_modules/astro-language-server/packages/language-tools/ts-plugin";
     svelte-ts-plugin = "${pkgs.svelte-language-server}/lib/node_modules/svelte-language-server/packages/typescript-plugin";
@@ -179,6 +179,7 @@ let
   );
 
   luaRcContent = ''
+    vim.g.atcode = { bin = "${extraPaths.atcode}" }
     vim.g.astro_ts_plugin_path = "${extraPaths.astro-ts-plugin}"
     vim.g.svelte_ts_plugin_path = "${extraPaths.svelte-ts-plugin}"
     vim.g.typescript_sdk_path = "${extraPaths.typescript-sdk}"
