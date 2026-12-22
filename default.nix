@@ -6,18 +6,10 @@
   vimUtils,
   wrapNeovimUnstable,
   jdks ? [ ],
+  atcode,
 }:
 let
   vimPlugins' = {
-    atcode-nvim = pkgs.vimUtils.buildVimPlugin {
-      name = "atcode.nvim";
-      src = pkgs.fetchFromTangled {
-        did = "did:plc:b7yw7qygewp5nvakcpb6jygn";
-        rev = "3dc73786feb5fa76d287208603623bfe67c12b33";
-        hash = "sha256-MPXsWOazjK7GsJIucXCHY4njpTgrjv6Xi5NTPakaJfU=";
-      };
-    };
-
     jjsigns-nvim = pkgs.vimUtils.buildVimPlugin {
       name = "jjsigns-nvim";
       src = pkgs.fetchFromGitHub {
@@ -29,35 +21,6 @@ let
     };
 
   };
-
-  # CLI runtime dependency for atcode.nvim
-  atcode-cli =
-    let
-      src = pkgs.fetchFromTangled {
-        did = "did:plc:7skyopptekm4xj35paq3yaso";
-        rev = "95a8733b14b1dc59b0ec03d340f95a2a14f190f9";
-        hash = "sha256-nrJzjmkdXjZXu9Vh2xCkO5yYrT2RLYryx3xbH931JGY=";
-      };
-    in
-    pkgs.rustPlatform.buildRustPackage {
-      pname = "atcode";
-      version = "0.1.0";
-
-      inherit src;
-
-      cargoLock = {
-        lockFile = "${src}/Cargo.lock";
-      };
-
-      nativeBuildInputs = [ pkgs.pkg-config ];
-      buildInputs = [ pkgs.sqlite ];
-
-      meta = {
-        description = "Coding time tracker that publishes data to an ATproto PDS";
-        homepage = "https://tangled.org/did:plc:7skyopptekm4xj35paq3yaso";
-        license = lib.licenses.eupl12;
-      };
-    };
 
   # Runtime dependencies that will be added to PATH
   extraPackages = with pkgs; [
@@ -147,7 +110,6 @@ let
       render-markdown-nvim
       todo-comments-nvim
       ts-comments-nvim
-      vim-be-good
       which-key-nvim
       yazi-nvim
 
@@ -164,7 +126,7 @@ let
 
   # Extra paths for plugins
   extraPaths = {
-    atcode = "${atcode-cli}/bin/atcode";
+    atcode = "${atcode}/bin/atcode";
     java-debug = "${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server";
     astro-ts-plugin = "${pkgs.astro-language-server}/lib/node_modules/astro-language-server/packages/language-tools/ts-plugin";
     svelte-ts-plugin = "${pkgs.svelte-language-server}/lib/node_modules/svelte-language-server/packages/typescript-plugin";

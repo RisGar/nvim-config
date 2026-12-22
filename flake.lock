@@ -1,23 +1,67 @@
 {
   "nodes": {
-    "nixpkgs": {
+    "atcode": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-        "type": "github"
+        "lastModified": 1797922965,
+        "narHash": "sha256-+Lg+joeJK/I6PcIWS1pdiHzj5GtRBXSjzAATdr0ouUc=",
+        "ref": "main",
+        "rev": "b31196d7112fa967076418fa3ef0b822fb7b9e61",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://tangled.org/did:plc:7skyopptekm4xj35paq3yaso"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "ref": "main",
+        "type": "git",
+        "url": "https://tangled.org/did:plc:7skyopptekm4xj35paq3yaso"
+      }
+    },
+    "atcode-nvim": {
+      "inputs": {
+        "atcode": [
+          "atcode"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797920953,
+        "narHash": "sha256-7T2vFXirHqp5qCTUzh3CbBwmE1zuc0S8utGXbBaqoi8=",
+        "ref": "main",
+        "rev": "f378ecfce49d41a8c7a7aba8e81cafcb0bc65c3a",
+        "revCount": 9,
+        "type": "git",
+        "url": "https://tangled.org/did:plc:b7yw7qygewp5nvakcpb6jygn"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://tangled.org/did:plc:b7yw7qygewp5nvakcpb6jygn"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
     "root": {
       "inputs": {
+        "atcode": "atcode",
+        "atcode-nvim": "atcode-nvim",
         "nixpkgs": "nixpkgs"
       }
     }
