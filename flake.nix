@@ -9,11 +9,6 @@
       url = "git+https://tangled.org/did:plc:7skyopptekm4xj35paq3yaso?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    atcode-nvim = {
-      url = "git+https://tangled.org/did:plc:b7yw7qygewp5nvakcpb6jygn?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.atcode.follows = "atcode";
-    };
   };
 
   outputs =
@@ -21,7 +16,6 @@
       self,
       nixpkgs,
       atcode,
-      atcode-nvim,
       ...
     }:
     let
@@ -45,7 +39,7 @@
               jdk25
             ];
             vimPlugins = pkgs.vimPlugins // {
-              atcode-nvim = atcode-nvim.packages.${system}.default;
+              atcode-nvim = atcode.packages.${system}.nvimPlugin;
             };
             atcode = atcode.packages.${system}.default;
           };
