@@ -1,7 +1,6 @@
 {
   lib,
   neovim-unwrapped,
-  neovimUtils,
   pkgs,
   vimPlugins,
   vimUtils,
@@ -29,38 +28,6 @@ let
       };
     };
 
-    sense-nvim =
-      let
-        version = "1.0.1";
-
-        src = pkgs.fetchFromTangled {
-          did = "did:plc:4oh6b6mcjznprhdijxwxpxk7";
-          tag = "v${version}";
-          hash = "sha256-I3k8811otMCTppqeCuu5buevJgDyNtn5nreFw8GFlL8=";
-        };
-
-        lua = neovim-unwrapped.lua.override {
-          packageOverrides = luaself: _luaprev: {
-            sense-nvim = luaself.buildLuarocksPackage {
-              pname = "sense.nvim";
-              inherit version;
-
-              rockspecVersion = "scm-1";
-              knownRockspec = "${src}/sense.nvim-scm-1.rockspec";
-              inherit src;
-
-              propagatedBuildInputs = [ luaself.luautf8 ];
-
-              meta = {
-                description = "Show diagnostics that are not visible in the current view with their distance";
-                homepage = "https://tangled.org/boltless.me/sense.nvim";
-                license = lib.licenses.gpl3Only;
-              };
-            };
-          };
-        };
-      in
-      neovimUtils.buildNeovimPlugin { luaAttr = lua.pkgs.sense-nvim; };
   };
 
   # CLI runtime dependency for atcode.nvim
@@ -179,7 +146,6 @@ let
       onedarkpro-nvim
       rainbow-delimiters-nvim
       render-markdown-nvim
-      sense-nvim
       todo-comments-nvim
       ts-comments-nvim
       vim-be-good
