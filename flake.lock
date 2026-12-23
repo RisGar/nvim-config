@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797922965,
-        "narHash": "sha256-+Lg+joeJK/I6PcIWS1pdiHzj5GtRBXSjzAATdr0ouUc=",
+        "lastModified": 1797992840,
+        "narHash": "sha256-vtUMFD5FoacMDNK+FEnwUp7t6+vqT2nmp+3tpCwCDzY=",
         "ref": "main",
-        "rev": "b31196d7112fa967076418fa3ef0b822fb7b9e61",
-        "revCount": 10,
+        "rev": "bdf8dbe50cee0bd36d161e5a9433e68f9d2b813c",
+        "revCount": 18,
         "type": "git",
         "url": "https://tangled.org/did:plc:7skyopptekm4xj35paq3yaso"
       },
@@ -19,30 +19,6 @@
         "ref": "main",
         "type": "git",
         "url": "https://tangled.org/did:plc:7skyopptekm4xj35paq3yaso"
-      }
-    },
-    "atcode-nvim": {
-      "inputs": {
-        "atcode": [
-          "atcode"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797920953,
-        "narHash": "sha256-7T2vFXirHqp5qCTUzh3CbBwmE1zuc0S8utGXbBaqoi8=",
-        "ref": "main",
-        "rev": "f378ecfce49d41a8c7a7aba8e81cafcb0bc65c3a",
-        "revCount": 9,
-        "type": "git",
-        "url": "https://tangled.org/did:plc:b7yw7qygewp5nvakcpb6jygn"
-      },
-      "original": {
-        "ref": "main",
-        "type": "git",
-        "url": "https://tangled.org/did:plc:b7yw7qygewp5nvakcpb6jygn"
       }
     },
     "nixpkgs": {
@@ -61,7 +37,6 @@
     "root": {
       "inputs": {
         "atcode": "atcode",
-        "atcode-nvim": "atcode-nvim",
         "nixpkgs": "nixpkgs"
       }
     }
