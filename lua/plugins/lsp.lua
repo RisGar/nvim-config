@@ -28,6 +28,7 @@ vim.lsp.enable({
   "lua_ls",
   "nixd",
   "ocamllsp",
+  "oxfmt",
   "oxlint",
   "ruff",
   "statix",
@@ -39,7 +40,6 @@ vim.lsp.enable({
   "ty",
   "tsc", -- TODO: wait for nvim-lspconfig to update in nixpkgs
   "yamlls",
-  "oxfmt",
 
   -- activated through seperate plugin:
   -- "jdtls",
