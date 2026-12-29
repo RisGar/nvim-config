@@ -68,5 +68,5 @@ require("jdtls").start_or_attach(config)
 
 -- Register the `java` adapter with nvim-dap and enable main class discovery.
 -- See https://codeberg.org/mfussenegger/nvim-dap/wiki/Java
--- The `dap.configurations.java` entries live in plugin/debug.lua
+-- The `dap.configurations.java` entries live in lua/plugins/debug.lua
 require("jdtls").setup_dap({ hotcodereplace = "auto" })

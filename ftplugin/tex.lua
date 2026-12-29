@@ -1,6 +1,6 @@
--- Buffer-local LaTeX setup. The plugin-wide knobs live in plugin/latex.lua
--- (VimTeX) and plugin/lsp.lua (texlab), and formatting in plugin/formatting.lua.
--- Folding comes from plugin/editor.lua (treesitter foldexpr for every filetype
+-- Buffer-local LaTeX setup. The plugin-wide knobs live in lua/plugins/latex.lua
+-- (VimTeX) and lua/plugins/lsp.lua (texlab), and formatting in lua/plugins/formatting.lua.
+-- Folding comes from lua/plugins/editor.lua (treesitter foldexpr for every filetype
 -- with a parser, latex's folds.scm included).
 
 -- texlab rebuilds the document on every write, so the global "write on every

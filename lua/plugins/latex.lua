@@ -1,6 +1,6 @@
 -- VimTeX: compiling, viewing, cleaning, ToC, word counts and LaTeX motions/text
 -- objects. Language features (completion, goto, diagnostics, formatting) come
--- from texlab instead - configured in plugin/lsp.lua, including the rebuild on
+-- from texlab instead - configured in lua/plugins/lsp.lua, including the rebuild on
 -- write. Buffer-local LaTeX settings live in ftplugin/tex.lua.
 --
 -- These globals must be set before a `tex` buffer is opened, since VimTeX reads
@@ -21,7 +21,7 @@ vim.g.vimtex_compiler_latexmk = {
   -- would race it for the same .aux/.pdf files
   continuous = 0,
   -- aux/log/pdf/synctex go to build/ (latexmk creates it); texlab is pointed at
-  -- the same directory in plugin/lsp.lua, so both compilers share the artifacts
+  -- the same directory in lua/plugins/lsp.lua, so both compilers share the artifacts
   aux_dir = "build",
   out_dir = "build",
   options = {

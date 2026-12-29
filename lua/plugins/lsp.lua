@@ -20,7 +20,6 @@ vim.lsp.enable({
   "clangd",
   "cssls",
   "docker_language_server",
-  "eslint",
   "fish_lsp",
   "gleam",
   "html",
@@ -40,6 +39,7 @@ vim.lsp.enable({
   "ty",
   "tsc", -- TODO: wait for nvim-lspconfig to update in nixpkgs
   "yamlls",
+  "oxfmt",
 
   -- activated through seperate plugin:
   -- "jdtls",
