@@ -21,8 +21,6 @@ vim.opt.showmode = false -- already shown in statusline
 
 vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"
 
-vim.opt.conceallevel = 2
-
 vim.opt.confirm = true
 
 vim.opt.swapfile = false

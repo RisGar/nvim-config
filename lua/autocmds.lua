@@ -130,6 +130,15 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "conceal markup syntax",
+  group = vim.api.nvim_create_augroup("conceal-markup", { clear = true }),
+  pattern = { "markdown", "tex", "plaintex", "typst", "help" },
+  callback = function()
+    vim.opt_local.conceallevel = 2
+  end,
+})
+
 vim.api.nvim_create_autocmd({ "InsertLeavePre", "TextChanged", "TextChangedP" }, {
   pattern = "*",
   desc = "auto-update buffer if modifiable and not readonly",
