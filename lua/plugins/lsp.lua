@@ -38,29 +38,12 @@ vim.lsp.enable({
   "texlab",
   "tinymist",
   "ty",
-  "tsc", -- TODO: wait for nvim-lspconfig to update in nixpkgs
+  "tsc",
   "yamlls",
 
   -- activated through seperate plugin:
   -- "jdtls",
   -- "rust_analyzer",
-})
-
-vim.lsp.config("tsc", {
-  init_options = {
-    plugins = {
-      {
-        name = "@astrojs/ts-plugin",
-        location = vim.g.astro_ts_plugin_path,
-        enableForWorkspaceTypeScriptVersions = true,
-      },
-      {
-        name = "typescript-plugin",
-        location = vim.g.svelte_ts_plugin_path,
-        enableForWorkspaceTypeScriptVersions = true,
-      },
-    },
-  },
 })
 
 -- typst: typstyle with 80 columns and reflowed prose
